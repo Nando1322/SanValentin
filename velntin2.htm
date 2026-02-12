@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Joselyn ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background: radial-gradient(circle at center, #2b1d0e, #120b05);
+    font-family: 'Cormorant Garamond', serif;
+    overflow:hidden;
+    color:#f5e6c8;
+}
+
+.petalo{
+    position: fixed;
+    top: -20px;
+    width: 18px;
+    height: 28px;
+    background: radial-gradient(circle at 30% 30%, #ff4d6d, #8b0000);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+    opacity: 0.9;
+    animation: caer linear infinite;
+}
+
+
+@keyframes caer{
+    0%{
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+.pantalla{
+    background: radial-gradient(circle at center, #000000, #120b05);
+    display:none;
+
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    box-sizing:border-box;
+}
+
+.carta{
+    background:#1c1208;
+    padding:60px;
+    max-width:750px;
+    border:1px solid #5c3a1e;
+    box-shadow:0 0 40px rgba(0,0,0,0.8);
+}
+
+h1{
+    font-family:'Great Vibes', cursive;
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+#texto{
+    font-size:1.6rem;
+    min-height:140px;
+    line-height:1.8;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 30px;
+    font-size:1.2rem;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-si{
+    background:#8b0000;
+    color:white;
+}
+
+.btn-si{
+    background: #ff4d6d;
+    color: white;
+    padding: 16px 50px;
+    font-size: 20px;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,77,109,0.6);
+    animation: latido 1.5s infinite;
+    transition: transform 0.3s ease;
+}
+
+.btn-si:hover{
+    transform: scale(1.1);
+}
+
+@keyframes latido{
+    0%{ box-shadow: 0 0 10px rgba(255,77,109,0.5); }
+    50%{ box-shadow: 0 0 25px rgba(255,77,109,1); }
+    100%{ box-shadow: 0 0 10px rgba(255,77,109,0.5); }
+}
+
+
+.btn-si:hover{
+    background:#a30000;
+}
+
+
+
+.btn-no{
+    background: linear-gradient(145deg, #3a2a1a, #1c1208);
+    border: 2px solid #5c3a1e;
+    color: #f5e6c8;
+    padding: 16px 45px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    position: absolute;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    transition: all 0.3s ease;
+}
+
+.btn-no:hover{
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    background: linear-gradient(145deg, #4a3422, #24160c);
+}
+
+
+
+/* modal */
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:column;
+}
+
+.modal-content{
+    max-width:750px;
+    padding:40px;
+}
+
+.modal-content p{
+    font-family:'Great Vibes', cursive;
+    font-size:2.6rem;
+    line-height:1.6;
+}
+
+/* FOTO */
+.foto{
+    width:250px;
+    height:250px;
+    border-radius:20px;
+    object-fit:cover;
+    margin:20px 0;
+    box-shadow:0 0 25px black;
+}
+
+/* frase final */
+.frase-final{
+    margin-top:20px;
+    font-size:1.3rem;
+    font-style:italic;
+    opacity:0.8;
+}
+
+.carrusel{
+    background:black;
+    width:80%;
+    max-width:800px;
+    height:450px;
+    overflow:hidden;
+    position:relative;
+    margin-top:20px;
+    border-radius:20px;
+    box-shadow:0 0 30px black;
+}
+
+.carrusel img,
+.carrusel video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:absolute;
+    opacity:0;
+    transition:opacity 1s ease-in-out;
+}
+
+#fadeNegro{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 1.5s ease;
+    z-index:999;
+}
+
+#introTexto{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-size:2rem;
+    font-family: 'Georgia', serif;
+    opacity:0;
+    text-align:center;
+    z-index:1000;
+    transition: opacity 2s ease;
+    letter-spacing:2px;
+}
+
+.carrusel {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* ocupa toda la altura de la pantalla */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+}
+
+.carrusel img,
+.carrusel video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 🔥 clave para que se adapte sin deformarse */
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.carrusel img,
+.carrusel video {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+#galeria {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+#contadorCompleto{
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+/* ===== MODAL RESPONSIVE ===== */
+
+.modal{
+    padding:20px;
+    box-sizing:border-box;
+    overflow-y:auto; /* 🔥 permite scroll si se desborda */
+}
+
+.modal-content{
+    width:100%;
+    max-width:750px;
+    padding:40px 20px;
+    box-sizing:border-box;
+}
+
+.modal-content p{
+    font-size:clamp(1.5rem, 5vw, 2.6rem); /* 🔥 se adapta automáticamente */
+}
+
+.frase-final{
+    font-size:clamp(1rem, 3.5vw, 1.3rem);
+}
+
+@media (max-width:768px){
+
+    .modal{
+        align-items:flex-start; /* para que empiece arriba en móvil */
+    }
+
+    .modal-content{
+        padding:20px 15px;
+    }
+
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- Música que se activará al decir que sí -->
+<audio id="musica">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9a7d8d7f1b.mp3?filename=romantic-piano-110624.mp3" type="audio/mp3">
+</audio>
+
+<!-- Pantalla 1 -->
+<div class="pantalla" id="pantalla1" style="display:flex;">
+    <div class="carta">
+        <h1>Joselyn...</h1>
+        <div id="texto"></div>
+        <button class="btn-si" onclick="abrirPregunta()">Continuar</button>
+    </div>
+</div>
+
+<!-- Pantalla 2 -->
+<div class="pantalla" id="pantalla2">
+    <div class="carta">
+        <h1>Tengo algo que preguntarte</h1>
+        <p style="font-size:2rem;">¿Quieres ser mi San Valentín? 💖</p>
+        <button class="btn-si" onclick="mostrarModal()">Sí, claro que sí ❤️</button>
+        <button class="btn-no" id="btnNo">No...</button>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+
+        
+
+        <p>
+            Mi amoooor, gracias por elegirme.  
+            Desde el 2 de febrero del 2025 mi vida cambió,  
+            y el 10 del 10 del 2025 confirmé que eras  
+            la mujer con la que quiero construir todo.  
+            Prometo cuidarte, respetarte y amarte todos los días.  
+            No quiero solo momentos contigo…  
+            quiero una vida entera a tu lado.  
+            Te amooo, te amoooooo, te amooooooo...
+        </p>
+
+        <div class="frase-final">
+            ✨ Llevamos <br><br><span id="contadorCompleto"></span> escribiendo nuestra historia… 
+                y cada día te amo más que ayer. 💞
+
+        </div>
+
+        <button class="btn-si" onclick="mostrarGaleria()">
+            Recopilación del inicio de una hermosa historia 🎞️
+        </button>
+
+
+    </div>
+</div>
+
+<audio id="miCancion">
+    <source src="audio/cancion.mp3" type="audio/mp3">
+</audio>
+
+
+<!-- GALERÍA -->
+<div class="pantalla" id="galeria" style="display:none; flex-direction:column;">
+    <h1 style="font-family:'Great Vibes', cursive; font-size:3rem;">
+        Nuestra Historia ❤️
+    </h1>
+
+    <div class="carrusel" id="carrusel">
+        <!-- Las imágenes y videos se insertan con JS -->
+    </div>
+</div>
+
+
+<script>
+
+/* efecto escritura personalizado */
+const texto = "Desde que llegaste a mi vida, todo tiene más sentido. No eres casualidad, eres mi destino. Cada día contigo es un regalo y hoy quiero preguntarte algo que sale directo de mi corazón...";
+let i=0;
+
+function escribir(){
+    if(i<texto.length){
+        document.getElementById("texto").innerHTML+=texto.charAt(i);
+        i++;
+        setTimeout(escribir,35);
+    }
+}
+escribir();
+
+/* pétalos */
+function crearPetalo(){
+    const petalo=document.createElement("div");
+    petalo.classList.add("petalo");
+    petalo.style.left=Math.random()*100+"vw";
+    petalo.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(petalo);
+
+    setTimeout(()=>{petalo.remove();},10000);
+}
+setInterval(crearPetalo,400);
+
+/* cambiar pantalla */
+function abrirPregunta(){
+    document.getElementById("pantalla1").style.display="none";
+    document.getElementById("pantalla2").style.display="flex";
+}
+
+/* boton no huye */
+const btnNo=document.getElementById("btnNo");
+
+const frases = [
+    "¿Segura? 🥺",
+    "Piénsalo otra vez ❤️",
+    "Mi corazón no acepta ese no 😢",
+    "Anda, di que sí 💖",
+    "Sabes que quieres decir que sí 😏",
+
+    "Mi corazón acaba de crashear 💔💻",
+    "Eso dolió… pero aún te amo 🥲",
+    "Error 404: No encontrado ❌",
+    "Recalculando respuesta… 🔄",
+    "Intenta de nuevo, por favor 🥹",
+    "No estaba preparado para eso 😭",
+    "Mi alma dice que sí 💞",
+    "Eso fue un accidente… ¿verdad? 😅",
+    "Mi destino no acepta ese botón 😌",
+    "Dale una oportunidad al sí ✨",
+    "Mi universo colapsa sin tu sí 🌌",
+    "¿Y si mejor probamos con sí? 😉",
+    "El botón correcto es el otro 😇",
+    "Creo que te equivocaste 😳",
+    "Respira… y ahora sí presiona el otro 💗",
+    "Prometo hacerte feliz 🫶",
+    "Mi corazón está en buffering… ⏳",
+    "Eso fue muy cruel 🥹",
+    "Te amo demasiado para aceptar eso 💘",
+    "No seas así conmigo 😔",
+    "El destino gritó: ¡SÍ! 🔥",
+    "Mi historia favorita empieza con tu sí 📖",
+    "Yo sé que tu corazón ya decidió 💓",
+    "Hazlo por el romance 💞",
+    "Hazlo por el drama inolvidable 🎭",
+    "Hazlo por nuestro para siempre 💍",
+    "¿Y si el sí cambia tu vida? ✨"
+];
+
+
+btnNo.addEventListener("mouseover", mover);
+btnNo.addEventListener("click", mover);
+
+function mover(){
+
+    // Tamaño real del botón
+    const anchoBtn = btnNo.offsetWidth;
+    const altoBtn = btnNo.offsetHeight;
+
+    // Calcular posición sin que se salga de la pantalla
+    const x = Math.random() * (window.innerWidth - anchoBtn);
+    const y = Math.random() * (window.innerHeight - altoBtn);
+
+    btnNo.style.left = x + "px";
+    btnNo.style.top = y + "px";
+
+    // Cambiar frase
+    btnNo.textContent = frases[Math.floor(Math.random() * frases.length)];
+
+    // Pequeña rotación divertida
+    btnNo.style.transform = "rotate(" + (Math.random() * 20 - 10) + "deg)";
+}
+
+
+/* mostrar modal y activar música */
+function mostrarModal(){
+    document.getElementById("modal").style.display="flex";
+    document.getElementById("musica").play();
+}
+
+</script>
+
+<script>
+
+    function iniciarCarrusel(){
+
+    const carrusel = document.getElementById("carrusel");
+
+    if(elementos.length > 0) return;
+
+    archivos.forEach(ruta=>{
+        let elemento;
+
+        if(ruta.endsWith(".mp4")){
+            elemento = document.createElement("video");
+            elemento.src = ruta;
+            elemento.muted = true;
+            elemento.playsInline = true;
+        } else {
+            elemento = document.createElement("img");
+            elemento.src = ruta;
+        }
+
+        carrusel.appendChild(elemento);
+        elementos.push(elemento);
+    });
+
+    mostrarSlide(0);
+    setInterval(cambiarSlide, 5000);
+}
+
+
+const archivos = [
+    "IMAGES/0.jpeg",
+    "IMAGES/2.jpeg",
+    "IMAGES/3.jpeg",
+    "IMAGES/4.jpeg",
+    "IMAGES/5.jpeg",
+    "IMAGES/6.jpeg",
+    "IMAGES/7.jpeg",
+    "IMAGES/8.jpeg",
+    "IMAGES/9.jpeg",
+    "IMAGES/10.jpeg",
+    "IMAGES/11.jpeg",
+    "IMAGES/12.jpeg",
+    "IMAGES/13.jpeg",
+    "IMAGES/14.jpeg",
+    "IMAGES/video.mp4",
+    "IMAGES/video1.mp4",
+    "IMAGES/video3.mp4"
+];
+
+let indice = 0;
+let elementos = [];
+let intervalo = null;
+
+function mostrarGaleria(){
+
+    // Reproducir canción
+    const musica = document.getElementById("miCancion");
+    musica.play();
+    musica.volume = 0;
+    let subirVolumen = setInterval(()=>{
+        if(musica.volume < 1){
+            musica.volume += 0.05;
+        } else {
+            clearInterval(subirVolumen);
+        }
+    },200);
+
+
+    const fade = document.getElementById("fadeNegro");
+    const texto = document.getElementById("introTexto");
+
+    // Activar fade negro
+    fade.style.opacity = 1;
+
+    setTimeout(()=>{
+        texto.style.opacity = 1;
+    },1500);
+
+    setTimeout(()=>{
+        texto.style.opacity = 0;
+    },4000);
+
+    setTimeout(()=>{
+
+        document.getElementById("modal").style.display="none";
+        document.getElementById("pantalla1").style.display="none";
+        document.getElementById("pantalla2").style.display="none";
+
+        document.getElementById("galeria").style.display="flex";
+
+        fade.style.opacity = 0;
+
+        iniciarCarrusel(); // ahora llamamos al carrusel
+
+    },5500);
+}
+
+
+
+function mostrarSlide(i){
+
+    elementos.forEach(el=>{
+        el.style.opacity = 0;
+
+        if(el.tagName === "VIDEO"){
+            el.pause();
+            el.currentTime = 0;
+        }
+    });
+
+    indice = i;
+    const actual = elementos[indice];
+    actual.style.opacity = 1;
+
+    if(actual.tagName === "VIDEO"){
+        actual.play();
+    }
+}
+
+function cambiarSlide(){
+    let siguiente = (indice + 1) % elementos.length;
+    mostrarSlide(siguiente);
+}
+
+</script>
+
+
+
+<div id="fadeNegro"></div>
+<div id="introTexto">Nuestra historia apenas comienza...</div>
+
+<script>
+
+function actualizarContadorCompleto() {
+
+    const inicio = new Date(2025, 1, 2, 0, 0, 0); 
+    // 👆 OJO: el mes empieza en 0 (1 = febrero)
+
+    const ahora = new Date();
+
+    let años = ahora.getFullYear() - inicio.getFullYear();
+    let meses = ahora.getMonth() - inicio.getMonth();
+    let dias = ahora.getDate() - inicio.getDate();
+    let horas = ahora.getHours() - inicio.getHours();
+    let minutos = ahora.getMinutes() - inicio.getMinutes();
+    let segundos = ahora.getSeconds() - inicio.getSeconds();
+
+    if (segundos < 0) {
+        segundos += 60;
+        minutos--;
+    }
+
+    if (minutos < 0) {
+        minutos += 60;
+        horas--;
+    }
+
+    if (horas < 0) {
+        horas += 24;
+        dias--;
+    }
+
+    if (dias < 0) {
+        meses--;
+        const ultimoMes = new Date(ahora.getFullYear(), ahora.getMonth(), 0);
+        dias += ultimoMes.getDate();
+    }
+
+    if (meses < 0) {
+        meses += 12;
+        años--;
+    }
+
+    document.getElementById("contadorCompleto").innerHTML =
+        `${años} año, ${meses} meses, ${dias} días, <br>
+         ${horas} horas, ${minutos} minutos y ${segundos} segundos 💖`;
+}
+
+setInterval(actualizarContadorCompleto, 1000);
+actualizarContadorCompleto();
+
+</script>
+
+
+</body>
+</html>
